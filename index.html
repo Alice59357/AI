@@ -938,7 +938,7 @@
             <p class="cta-desc reveal">让AI成为你的内容创作团队，专注策略与创意，把执行交给平台</p>
             <div class="cta-buttons reveal">
                 <a href="#" class="cta-btn">
-                    立即立即体验
+                    立即体验
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M5 12h14M12 5l7 7-7 7"/>
                     </svg>
@@ -1013,16 +1013,35 @@
         const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
         const nav = document.querySelector('nav');
 
+        let mobileMenuOpen = false;
         mobileMenuBtn.addEventListener('click', () => {
-            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
-            nav.style.position = 'absolute';
-            nav.style.top = '100%';
-            nav.style.left = '0';
-            nav.style.right = '0';
-            nav.style.background = 'var(--bg-primary)';
-            nav.style.flexDirection = 'column';
-            nav.style.padding = '24px';
-            nav.style.borderBottom = '1px solid var(--border-color)';
+            mobileMenuOpen = !mobileMenuOpen;
+            if (mobileMenuOpen) {
+                nav.style.display = 'flex';
+                nav.style.position = 'absolute';
+                nav.style.top = '100%';
+                nav.style.left = '0';
+                nav.style.right = '0';
+                nav.style.background = 'var(--bg-primary)';
+                nav.style.flexDirection = 'column';
+                nav.style.padding = '24px';
+                nav.style.borderBottom = '1px solid var(--border-color)';
+                mobileMenuBtn.textContent = '✕';
+            } else {
+                nav.style.display = 'none';
+                mobileMenuBtn.textContent = '☰';
+            }
+        });
+
+        // Close mobile menu when a nav link is clicked
+        nav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (mobileMenuOpen) {
+                    mobileMenuOpen = false;
+                    nav.style.display = 'none';
+                    mobileMenuBtn.textContent = '☰';
+                }
+            });
         });
     </script>
 </body>
